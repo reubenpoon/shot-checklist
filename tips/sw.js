@@ -1,5 +1,5 @@
 // Offline copy of the quick tips page. build.py --bump raises V (and VER in index.html) together.
-const V = "tips-v1";
+const V = "tips-v2";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 
 // cache: "reload" skips the browser's HTTP cache (GitHub Pages sends max-age=600).
