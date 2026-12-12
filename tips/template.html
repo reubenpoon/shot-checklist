@@ -106,8 +106,8 @@ const WH={sea:"Sea day",portday:"Port day",emb:"Embark day",deb:"Debark",any:"An
 const RT={H:"High",M:"Medium",L:"Low",U:"Unrated"};
 const XF={ready:"Ready to film",star:"★ Shortlist",due:"Has a deadline",note:"My notes and kills"};
 const SN={t:"To film",f:"Filmed",a:"Assembled",p:"Posted"};
-// [id, tip, area, when, rating, status, verify, category, notes, recordBy, expires, tipNo, series]
-const T=__DATA__.map(x=>({id:x[0],t:x[1],a:x[2],w:x[3],r:x[4]||"U",s:x[5],v:x[6],c:x[7],n:x[8],rb:x[9],ex:x[10],no:x[11],se:x[12]}));
+// [id, tip, area, when, rating, status, verify, category, notes, recordBy, expires, tipNo, series, source]
+const T=__DATA__.map(x=>({id:x[0],t:x[1],a:x[2],w:x[3],r:x[4]||"U",s:x[5],v:x[6],c:x[7],n:x[8],rb:x[9],ex:x[10],no:x[11],se:x[12],src:x[13]}));
 const K="qt1";
 const ld=(k,d)=>{try{const v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
@@ -124,7 +124,7 @@ const SHIP=["sea","portday","emb","deb"];
 const whenHit=(t,sel)=>sel.includes(t.w)||(t.w==="any"&&sel.some(k=>SHIP.includes(k)));
 const hit={r:(t,sel)=>sel.includes(t.r),w:whenHit,a:(t,sel)=>sel.includes(t.a),
   x:(t,sel)=>sel.every(k=>k==="ready"?t.v!=="u":k==="star"?!!ST[t.id]:k==="note"?!!(NT[t.id]||KL[t.id]):!!(t.rb||t.ex))};
-const hay=t=>t.h||(t.h=[t.t,t.c,AR[t.a],WH[t.w],t.n,"#"+t.id,t.no?"qt"+t.no:""].join(" ").toLowerCase());
+const hay=t=>t.h||(t.h=[t.t,t.c,AR[t.a],WH[t.w],t.n,"#"+t.id,t.no?"qt"+t.no:"",t.src].join(" ").toLowerCase());
 const match=(t,skip,extra)=>{
   if(FS.st==="t"&&t.s!=="t")return false;
   if(FS.st==="d"&&t.s==="t")return false;
@@ -195,7 +195,7 @@ list.addEventListener("change",e=>{const c=e.target;if(c.type!=="checkbox")retur
 const sh=document.getElementById("sheet");let cur=0;
 const openInfo=id=>{const t=byId(id);cur=id;
   sh.querySelector("h4").textContent=t.t;sh.querySelector(".pl").innerHTML=pills(t);
-  const f=[["Notes",t.n],["Where to film",AR[t.a]],["When",WH[t.w]],["Category",t.c],["Fact check",t.s!=="t"?"":t.v==="u"?"Not verified yet. Check it before you film.":t.v==="v"?"Verified":"Not needed"],["Record by",t.rb],["Expires",t.ex],["Status",SN[t.s]+(t.no?", QT "+t.no:"")+(S[id]?", ticked on this phone "+S[id]:"")],["rCRM id",String(t.id)+(t.se&&t.se!=="quick_tip"?" ("+t.se+")":"")]].filter(r=>r[1]);
+  const f=[["Suggested by",t.src],["Notes",t.n],["Where to film",AR[t.a]],["When",WH[t.w]],["Category",t.c],["Fact check",t.s!=="t"?"":t.v==="u"?"Not verified yet. Check it before you film.":t.v==="v"?"Verified":"Not needed"],["Record by",t.rb],["Expires",t.ex],["Status",SN[t.s]+(t.no?", QT "+t.no:"")+(S[id]?", ticked on this phone "+S[id]:"")],["rCRM id",String(t.id)+(t.se&&t.se!=="quick_tip"?" ("+t.se+")":"")]].filter(r=>r[1]);
   sh.querySelector("dl").innerHTML=f.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
   const tb=sh.querySelector("[data-a=tick]");tb.textContent=S[id]?"Untick":"Filmed";tb.hidden=t.s!=="t";
   sh.querySelector("[data-a=star]").textContent=ST[id]?"Unstar":"★ Shortlist";sh.querySelector("[data-a=kill]").textContent=KL[id]?"Un-kill":"Kill tip";nt.value=NT[id]||"";sh.hidden=false};
