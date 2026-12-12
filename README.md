@@ -8,9 +8,12 @@ The sailing shot checklist as an offline home-screen web app for the iPhone.
 
 ## New sailing
 
-1. Replace the `D` array, the title and the `<h1>` in `index.html` from the rCRM shot list (`list_shot_rows`). `D` is `[dayTitle, [[groupTitle, [shot, ...]], ...]]` and each shot is `[text, areaKey, badge?]`: `areaKey` is a key of the `A` object (ship areas, in display order, used by the By area view; add a key for a new area such as a port), and the optional `badge` is a short red label for a shot that can only happen on one day ("Embark day", "Debark"). rCRM has no area field, so areas are assigned from the shot text.
-   Checkbox ids are positional (`c{day}_{group}_{shot}`): once he has ticked anything, only APPEND shots, or his ticks move to the wrong shot.
-2. Change the storage key `K` (for example `rad2612v1` to the new sailing) so old ticks do not carry over.
+1. Replace the `D` array, `B5`, the title and the `<h1>` in `index.html` from the rCRM shot list (`list_shot_rows`).
+   - `D` is `[dayTitle, [[groupTitle, [shot, ...]], ...], "YYYY-MM-DD"]` (date empty for "Any day"; the date drives Today and opens-on-today).
+   - Each shot is `[text, areaKey, videoKey, badge?]`. `areaKey` is a key of `A` (ship areas in display order; add one for a port), `videoKey` a key of `VD` (videos and Shorts in display order, from the rCRM section), and the optional `badge` a short red label for a shot that can only happen on one day ("Embark day", "Debark"). rCRM has no area field, so areas are assigned from the shot text. A shot starting "Thumbnail" gets the gold must-get marker automatically.
+   - `B5` holds each day's lock screen Big 5 text, keyed by day index, copied from the `Shot List Wallpapers/<sailing>/` script. No cabin or booking numbers (the page is public).
+   - Checkbox ids are positional (`c{day}_{group}_{shot}`): once he has ticked anything, only APPEND shots, or his ticks move to the wrong shot.
+2. Change the storage key `K` (for example `rad2612v1` to the new sailing) so old ticks do not carry over. Everything else is stored under the same prefix: `skip`, `add` (shots added on board), `fold`, `view`, `hide`, `seen`.
 3. Bump `V` in `sw.js` (`shots-v3` to `shots-v4`), or the phone keeps showing the old saved copy.
 4. Commit and `git push`. On the phone, open the icon once WITH internet, close it, open it again.
 
