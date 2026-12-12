@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shots">
+<meta name="theme-color" content="#0A3A87">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Radiance Dec 12 to 17 shot checklist</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f6fc,#071a3d);--card:light-dark(#fff,#0c2a5e);--ink:light-dark(#0a1f44,#eef4ff);--mut:light-dark(#5a6b88,#a9bbd9);--blue:#0A3A87;--sky:#89C5F0;--red:light-dark(#E31837,#ff6b81)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:calc(env(safe-area-inset-top) + 20px) 16px 18px;position:sticky;top:0;z-index:2}
+header div,main{max-width:760px;margin:0 auto}
+h1{font:800 28px/1.1 system-ui,sans-serif;margin:0 0 4px}
+header p{margin:0;color:var(--sky)}
+#tot{height:10px;background:#062860;border-radius:5px;margin-top:12px;overflow:hidden}#tot i{display:block;height:100%;background:var(--sky);width:0}
+main{padding:16px 16px calc(env(safe-area-inset-bottom) + 24px)}
+section{background:var(--card);border-radius:14px;padding:16px;margin-bottom:16px}
+h2{font:800 22px/1.15 system-ui,sans-serif;margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2 small{font:600 15px system-ui;color:var(--mut);flex:none}
+h3{font:700 16px system-ui,sans-serif;color:var(--red);margin:16px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+label{display:flex;gap:14px;align-items:flex-start;padding:11px 0;min-height:48px;cursor:pointer;border-top:1px solid color-mix(in srgb,var(--mut) 20%,transparent);-webkit-tap-highlight-color:transparent}
+input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--blue)}
+label:has(input:checked) span{text-decoration:line-through;color:var(--mut)}
+.rule{background:var(--sky);color:#062860;font-weight:600;border-radius:10px;padding:10px 14px;margin-bottom:16px}
+button{font:600 15px system-ui;padding:10px 16px;border-radius:10px;border:1px solid var(--mut);background:transparent;color:var(--ink);min-height:44px}
+#off{margin:14px 0 0;color:var(--mut);font-size:14px}
+</style></head><body>
+<header><div><h1>Radiance, Dec 12 to 17</h1><p id="cnt">Shot checklist</p><div id="tot"><i></i></div></div></header>
+<main>
+<div class="rule">All sailing: every dish you eat gets a hero shot.</div>
+<div id="days"></div>
+<button id="reset">Clear all ticks</button>
+<p id="off">Checking offline copy...</p>
+</main>
+<script>
+{
+const D=[
+["Fri Dec 11, at home",[["New rules 2027 (78)",["Your bag flat against a tape measure, 16 x 24 in readable"]]]],
+["Sat Dec 12, embark",[
+["Terminal",["Porters taking bags, plus any luggage or wagon signs (78)","Embark tips Short: bag drop, security, HUB boarding pass","Embark tips: first walk on, MDR vs Lido lunch, cabin-ready time, e-muster, sail-away, one extra tip","Ship exterior at the pier (Worth It 76)"]],
+["New rules 2027 (78)",["Crew Love sticker on the front of your Sail & Sign card","Any cabin card about Crew Love or prepaid gratuities","Order drinks before muster check-in: film the limit message","Ask a bartender AND Guest Services: drink cap before muster, which ships are in the sticker pilot","Note e-muster or full drill","Thumbnail: card or folio in hand, a charge line readable"]],
+["Captain's Suite (68)",["Thumbnail photos: living room wide, empty, then you in it","One line to camera: the one thing that surprised you","Balcony over the bridge: 10 s locked static wide","Sofa bed and window switches, moving","Whirlpool with jets running","Close-ups: pillow-top, 2 big waters, Elemis or wall pumps","Posted floor plan or size","Corridor walk to the suite door"]],
+["Kids clubs (49)",["Thumbnail: you beside the Camp Ocean sign","Camp Ocean, Circle C, Club O2 signs with ages, open","Camp Ocean play rooms, empty","Hours, Night Owls price sign, registration desk, blank wristband or form"]],
+["Your cabin",["Full walk-through (76)","Magnet onto the bare door, hold 3 s (50)","Night-one take to camera: what I am hoping for (63)"]],
+["Borrowed balcony (68)",["Balcony cabin tour pass plus details"]],
+["Christmas (25)",["By the atrium tree, horizontal, first night: how it feels to be on a ship the week before Christmas, 10 to 20 s. Upload due Dec 18"]],
+["Evening",["Atrium (76)","MDR dinner service (76)","New menu starters: plate and first bite","Sail-away from Long Beach (76)"]]]],
+["Sun Dec 13, sea day",[
+["Food",["Sea Day Brunch: room wide, every plate, the menu","Free venues: hours board plus one hero plate at Guy's, Big Chicken, Deli, Pizzeria, Pig & Anchor","HUB screen recording: Chef's Table, Fahrenheit 555, Cucina, Seafood Shack prices, dining times","Must-try 1 to 3: MDR, Lido, Guy's, close-up, bite, verdict","Unexpected mains: plate and what surprised you","A dessert or brunch plate"]],
+["Worth It? (76)",["Ship exterior at sea","Pool deck in sun","Lido at peak time","Main theater","Serenity","THE BAD: a crowded spot or line","THE HORRIBLE: anything broken, worn or under repair"]],
+["Kids facilities (49)",["HUB: Camp Ocean schedule and Night Owls screen","Ropes course, mini golf, arcade, WaterWorks with diaper rule sign"]],
+["Worst cabin Short (68)",["HUB deck plan screen","Hallway under or over a noisy venue","Far-forward low-deck hallway","Any obstructed-view cabin you can see inside","To camera: naming the worst cabin"]]]],
+["Tue Dec 15, sea day",[
+["Food",["Posted menus with prices: Fahrenheit 555, Cucina del Capitano, Seafood Shack","Must-try 4: BlueIguana or Pig & Anchor","Must-try 5: room service or late-night","Lobster or another signature plate"]],
+["Worth It? verdicts (76)",["To camera: the GOOD","To camera: the BAD","To camera: the HORRIBLE"]]]],
+["Thu Dec 17, debark",[["Debark tips Short",["Announcement or app notice with times","Waiting area","The walk off and scan-out","Terminal exit"]]]],
+["Any day",[["Quick tips",["Film any quick tip you notice; vertical with speech"]]]]
+];
+const K="rad2612v1";let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("days").innerHTML=D.map(([d,gs],i)=>`<section><h2>${esc(d)}<small id="p${i}"></small></h2>${gs.map(([g,its],j)=>`<h3>${esc(g)}</h3>${its.map((t,k)=>`<label><input type="checkbox" data-d="${i}" id="c${i}_${j}_${k}"><span>${esc(t)}</span></label>`).join("")}`).join("")}</section>`).join("");
+const all=[...document.querySelectorAll("input")];
+const upd=()=>{D.forEach((_,i)=>{const b=all.filter(c=>c.dataset.d==i),d=b.filter(c=>c.checked).length;document.getElementById("p"+i).textContent=d+" of "+b.length});const t=all.filter(c=>c.checked).length;document.getElementById("cnt").textContent=t+" of "+all.length+" shots done";document.querySelector("#tot i").style.width=(100*t/all.length)+"%"};
+all.forEach(c=>{c.checked=!!S[c.id];c.addEventListener("change",()=>{S[c.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}upd()})});
+document.getElementById("reset").addEventListener("click",()=>{if(!confirm("Clear every tick?"))return;all.forEach(c=>c.checked=false);S={};try{localStorage.removeItem(K)}catch(e){}upd()});
+upd();
+const off=document.getElementById("off");
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{off.textContent="Saved on this phone. Works with no internet."}).catch(()=>{off.textContent="Offline copy NOT saved. Open this once with internet."});
+}else{off.textContent="This browser cannot save an offline copy."}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+}
+</script></body></html>
