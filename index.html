@@ -31,8 +31,11 @@ label:has(input:checked) span{text-decoration:line-through;color:var(--mut)}
 .rule{background:var(--sky);color:#062860;font-weight:600;border-radius:10px;padding:10px 14px;margin-bottom:16px}
 button{font:600 15px system-ui;padding:10px 16px;border-radius:10px;border:1px solid var(--mut);background:transparent;color:var(--ink);min-height:44px}
 #off{margin:14px 0 0;color:var(--mut);font-size:14px}
+#hide{margin-top:12px;width:100%;border-color:var(--sky);color:#fff}
+body.hide label.done,body.hide .g.done{display:none}
+body.hide section.done h2{color:var(--mut)}
 </style></head><body>
-<header><div><h1>Radiance, Dec 12 to 17</h1><p id="cnt">Shot checklist</p><div id="tot"><i></i></div></div></header>
+<header><div><h1>Radiance, Dec 12 to 17</h1><p id="cnt">Shot checklist</p><div id="tot"><i></i></div><button id="hide"></button></div></header>
 <main>
 <div class="rule">All sailing: every dish you eat gets a hero shot.</div>
 <div id="days"></div>
@@ -65,12 +68,15 @@ const D=[
 ];
 const K="rad2612v1";let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-document.getElementById("days").innerHTML=D.map(([d,gs],i)=>`<section><h2>${esc(d)}<small id="p${i}"></small></h2>${gs.map(([g,its],j)=>`<h3>${esc(g)}</h3>${its.map((t,k)=>`<label><input type="checkbox" data-d="${i}" id="c${i}_${j}_${k}"><span>${esc(t)}</span></label>`).join("")}`).join("")}</section>`).join("");
+document.getElementById("days").innerHTML=D.map(([d,gs],i)=>`<section><h2>${esc(d)}<small id="p${i}"></small></h2>${gs.map(([g,its],j)=>`<div class="g"><h3>${esc(g)}</h3>${its.map((t,k)=>`<label><input type="checkbox" data-d="${i}" id="c${i}_${j}_${k}"><span>${esc(t)}</span></label>`).join("")}</div>`).join("")}</section>`).join("");
 const all=[...document.querySelectorAll("input")];
 const upd=()=>{D.forEach((_,i)=>{const b=all.filter(c=>c.dataset.d==i),d=b.filter(c=>c.checked).length;document.getElementById("p"+i).textContent=d+" of "+b.length});const t=all.filter(c=>c.checked).length;document.getElementById("cnt").textContent=t+" of "+all.length+" shots done";document.querySelector("#tot i").style.width=(100*t/all.length)+"%"};
-all.forEach(c=>{c.checked=!!S[c.id];c.addEventListener("change",()=>{S[c.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}upd()})});
-document.getElementById("reset").addEventListener("click",()=>{if(!confirm("Clear every tick?"))return;all.forEach(c=>c.checked=false);S={};try{localStorage.removeItem(K)}catch(e){}upd()});
-upd();
+const HK=K+"hide",hb=document.getElementById("hide");let H=false;try{H=localStorage.getItem(HK)==="1"}catch(e){}
+const mark=()=>{all.forEach(c=>c.closest("label").classList.toggle("done",c.checked));document.querySelectorAll(".g,section").forEach(g=>g.classList.toggle("done",!g.querySelector("input:not(:checked)")));const t=all.filter(c=>c.checked).length;document.body.classList.toggle("hide",H);hb.textContent=H?"Show shots I have ticked ("+t+" hidden)":"Hide shots I have ticked ("+t+")"};
+hb.addEventListener("click",()=>{H=!H;try{localStorage.setItem(HK,H?"1":"0")}catch(e){}mark()});
+all.forEach(c=>{c.checked=!!S[c.id];c.addEventListener("change",()=>{S[c.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}upd();setTimeout(mark,700)})});
+document.getElementById("reset").addEventListener("click",()=>{if(!confirm("Clear every tick?"))return;all.forEach(c=>c.checked=false);S={};try{localStorage.removeItem(K)}catch(e){}upd();mark()});
+upd();mark();
 const off=document.getElementById("off");
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{off.textContent="Saved on this phone. Works with no internet."}).catch(()=>{off.textContent="Offline copy NOT saved. Open this once with internet."});
