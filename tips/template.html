@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tips">
+<meta name="theme-color" content="#0A3A87">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Quick tips to film</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f6fc,#071a3d);--card:light-dark(#fff,#0c2a5e);--ink:light-dark(#0a1f44,#eef4ff);--mut:light-dark(#5a6b88,#a9bbd9);--blue:#0A3A87;--sky:#89C5F0;--red:light-dark(#E31837,#ff6b81);--gold:#f5b700;--hh:150px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 12px;position:sticky;top:0;z-index:2}
+header>div,main{max-width:760px;margin:0 auto}
+h1{font:800 22px/1.1 system-ui,sans-serif;margin:0}
+header p{margin:4px 0 0;color:var(--sky)}
+.seg{display:flex;border:1px solid var(--sky);border-radius:10px;overflow:hidden;margin-top:10px}
+.seg button{flex:1;border:0;border-radius:0;color:#fff;padding:8px 2px;min-height:40px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--sky);color:#062860}
+.seg b{font:700 12px system-ui;color:var(--sky);align-self:center;padding:0 8px 0 10px;text-transform:uppercase;letter-spacing:.04em}
+main{padding:14px 16px calc(env(safe-area-inset-bottom) + 90px)}
+section{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;scroll-margin-top:calc(var(--hh) + 8px)}
+h2{font:800 20px/1.15 system-ui,sans-serif;margin:-16px;padding:14px 16px;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+h2 small{font:600 15px system-ui;color:var(--mut);flex:none;text-align:right}
+.chev{display:inline-block;width:0;height:0;border:7px solid transparent;border-left:10px solid currentColor;border-right:0;margin-right:10px;transition:transform .15s;transform:rotate(90deg)}
+section.shut .chev{transform:none}section.shut .body{display:none}
+.body{margin-top:14px}
+h3{font:700 13px system-ui,sans-serif;color:var(--red);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px system-ui;padding:8px 12px;border-radius:20px;border:1px solid var(--mut);background:transparent;color:var(--ink);min-height:40px}
+.chip small{font:600 12px system-ui;color:var(--mut);margin-left:5px}
+.chip[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#062860}
+.chip[aria-pressed=true] small{color:#062860}
+.chip.zero{opacity:.4}
+label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;min-height:48px;cursor:pointer;border-top:1px solid color-mix(in srgb,var(--mut) 20%,transparent);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+label>span{flex:1}
+input[type=checkbox]{width:26px;height:26px;flex:none;margin:0;accent-color:var(--blue)}
+label:has(input:checked) .t{text-decoration:line-through;color:var(--mut)}
+label.was .t{color:var(--mut)}
+label em{display:block;font:normal 13px/1.3 system-ui;color:var(--mut);margin-top:3px}
+.p{display:inline-block;font:700 12px/1.5 system-ui;border-radius:6px;padding:0 6px;margin:3px 6px 0 0;font-style:normal}
+.p.H{color:#062860;background:var(--gold)}.p.M{color:#062860;background:var(--sky)}.p.L,.p.U{color:#fff;background:var(--mut)}
+.p.day{color:#fff;background:var(--red)}
+.p.chk{color:var(--red);border:1px solid var(--red)}
+.p.st{color:#fff;background:#2a7d4f}
+.hint{color:var(--mut);font-size:14px;margin:0 0 12px}
+button{font:600 15px system-ui;padding:10px 16px;border-radius:10px;border:1px solid var(--mut);background:transparent;color:var(--ink);min-height:44px;-webkit-tap-highlight-color:transparent}
+#q{width:100%;font:17px system-ui;padding:11px 14px;border-radius:10px;border:1px solid var(--mut);background:var(--card);color:var(--ink);margin-bottom:12px;min-height:44px}
+.add{display:flex;gap:8px;margin-bottom:8px}.add input{flex:1;font:17px system-ui;padding:10px 12px;border-radius:10px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);min-height:44px}
+.del{margin-left:auto;min-height:36px;padding:4px 12px;flex:none}
+#none{text-align:center;color:var(--mut);padding:24px 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#off{margin:14px 0 0;color:var(--mut);font-size:14px}
+#undo{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:736px;margin:0 auto;background:#062860;color:#fff;border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;z-index:3;box-shadow:0 4px 18px #0006}
+#undo span{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#undo button{color:var(--sky);border-color:var(--sky)}
+.rb{flex:none;width:34px;height:34px;min-height:34px;padding:0;margin:-4px 0 0;border-radius:17px;border:2px solid var(--sky);background:color-mix(in srgb,var(--sky) 22%,transparent);font:700 18px/1 Georgia,serif;color:light-dark(#0A3A87,#fff)}
+.star{border-color:var(--gold);background:transparent;font:400 19px/1 system-ui;color:var(--gold)}
+#sheet{position:fixed;inset:0;z-index:4;background:#0008;display:flex;align-items:flex-end}
+#sheet>div{background:var(--card);color:var(--ink);width:100%;max-width:760px;margin:0 auto;max-height:85vh;overflow:auto;border-radius:16px 16px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px)}
+#sheet h4{font:800 20px/1.25 system-ui;margin:0 0 6px}
+#sheet dl{margin:12px 0 0}#sheet dt{font:700 13px system-ui;color:var(--red);text-transform:uppercase;letter-spacing:.03em;margin-top:12px}#sheet dd{margin:2px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+#sheet .acts{display:flex;gap:8px;margin-top:18px}#sheet .acts button{flex:1;padding:10px 6px}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div><h1>Quick Tips</h1><p id="cnt"></p>
+<div class="seg" id="st"><button data-v="t">To film</button><button data-v="d">Already done</button><button data-v="all">All</button></div>
+<div class="seg" id="grp"><b>Group</b><button data-v="a">Area</button><button data-v="w">When</button><button data-v="r">Rating</button><button data-v="c">Category</button></div>
+</div></header>
+<main>
+<input id="q" type="search" placeholder="Search tips (towel, wifi, 412...)" autocomplete="off">
+<section id="fl" data-k="filters"><h2 role="button" tabindex="0"><span><b class="chev"></b>Filters</span><small id="fsum"></small></h2><div class="body">
+<p class="hint">Pick from more than one row to cross them: High + Atrium + Sea day. A day also shows the Any day tips.</p>
+<h3>Rating</h3><div class="chips" data-g="r"></div>
+<h3>When</h3><div class="chips" data-g="w"></div>
+<h3>Area</h3><div class="chips" data-g="a"></div>
+<h3>Only</h3><div class="chips" data-g="x"></div>
+<div class="tools" style="margin:14px 0 0"><button id="clr">Clear filters</button></div>
+</div></section>
+<div class="tools"><button id="hide"></button><button id="fold">Close all groups</button></div>
+<p class="hint">Tap a tip to tick it as filmed. Star puts it on your shortlist. The i shows the notes.</p>
+<div id="list"></div>
+<p id="none" hidden>No tips match. Clear a filter.</p>
+<section data-k="add" id="addsec"><h2 role="button" tabindex="0"><span><b class="chev"></b>New tip ideas</span><small></small></h2><div class="body"><form class="add"><input name="t" placeholder="A tip idea you thought of on board" autocomplete="off" enterkeyhint="done"><button>Add</button></form><div id="adds"></div></div></section>
+<div class="tools"><button id="copy">Copy filmed and new ideas</button><button id="reset">Clear all ticks</button></div>
+<p id="off">Checking offline copy...</p>
+</main>
+<div id="sheet" hidden><div role="dialog" aria-modal="true"><h4></h4><div class="pl"></div><dl></dl><div class="acts"><button data-a="tick"></button><button data-a="star"></button><button data-a="close">Close</button></div></div></div>
+<div id="undo" hidden><span></span><button>Undo</button></div>
+<script>
+{
+// Generated by build.py from the rCRM quick tips mirror. Do not hand-edit index.html; edit template.html and rebuild.
+const VER=__VER__,GEN="__GEN__";
+const AR=__AREAS__;
+const WH={sea:"Sea day",portday:"Port day",emb:"Embark day",deb:"Debark",any:"Any day",home:"At home"};
+const RT={H:"High",M:"Medium",L:"Low",U:"Unrated"};
+const XF={ready:"Ready to film",star:"★ Shortlist",due:"Has a deadline"};
+const SN={t:"To film",f:"Filmed",a:"Assembled",p:"Posted"};
+// [id, tip, area, when, rating, status, verify, category, notes, recordBy, expires, tipNo, series]
+const T=__DATA__.map(x=>({id:x[0],t:x[1],a:x[2],w:x[3],r:x[4]||"U",s:x[5],v:x[6],c:x[7],n:x[8],rb:x[9],ex:x[10],no:x[11],se:x[12]}));
+const K="qt1";
+const ld=(k,d)=>{try{const v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+const obj=(k)=>{const v=ld(k,{});return v&&typeof v==="object"&&!Array.isArray(v)?v:{}};
+let S=obj("tick"),ST=obj("star"),F=obj("fold");
+let AD=ld("add",[]);if(!Array.isArray(AD))AD=[];
+let FS=Object.assign({st:"t",r:[],w:[],a:[],x:[]},obj("filt"));["r","w","a","x"].forEach(g=>{if(!Array.isArray(FS[g]))FS[g]=[]});if(!["t","d","all"].includes(FS.st))FS.st="t";
+let G=ld("group","a");if(!["a","w","r","c"].includes(G))G="a";
+let H=ld("hide",true)!==false;
+let Q="";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const byId=id=>T.find(t=>t.id===+id);
+const SHIP=["sea","portday","emb","deb"];
+const whenHit=(t,sel)=>sel.includes(t.w)||(t.w==="any"&&sel.some(k=>SHIP.includes(k)));
+const hit={r:(t,sel)=>sel.includes(t.r),w:whenHit,a:(t,sel)=>sel.includes(t.a),
+  x:(t,sel)=>sel.every(k=>k==="ready"?t.v!=="u":k==="star"?!!ST[t.id]:!!(t.rb||t.ex))};
+const hay=t=>t.h||(t.h=[t.t,t.c,AR[t.a],WH[t.w],t.n,"#"+t.id,t.no?"qt"+t.no:""].join(" ").toLowerCase());
+const match=(t,skip,extra)=>{
+  if(FS.st==="t"&&t.s!=="t")return false;
+  if(FS.st==="d"&&t.s==="t")return false;
+  for(const g of ["r","w","a","x"]){
+    let sel=FS[g];
+    if(g===skip){if(!extra)continue;sel=g==="x"?[...new Set(sel.concat(extra))]:extra}
+    if(sel.length&&!hit[g](t,sel))return false;
+  }
+  return !Q||hay(t).includes(Q);
+};
+const RO={H:0,M:1,L:2,U:3},WO={emb:0,sea:1,portday:2,deb:3,any:4,home:5};
+const cmp=(x,y)=>(x.w==="any")-(y.w==="any")||RO[x.r]-RO[y.r]||(x.rb||"9").localeCompare(y.rb||"9")||x.id-y.id;
+const GK={a:t=>t.a,w:t=>t.w,r:t=>t.r,c:t=>t.c};
+const GN={a:k=>AR[k],w:k=>WH[k],r:k=>RT[k],c:k=>k};
+const GO={a:Object.keys(AR),w:Object.keys(WH),r:Object.keys(RT)};
+const list=document.getElementById("list"),ub=document.getElementById("undo"),hb=document.getElementById("hide");
+const fmtD=d=>{const p=d.split("-");return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+p[1]-1]+" "+(+p[2])};
+const pills=t=>`<i class="p ${t.r}">${RT[t.r]}</i>${t.w!=="any"&&t.w!=="home"?`<i class="p day">${WH[t.w]} only</i>`:""}${t.s!=="t"?`<i class="p st">${SN[t.s]}${t.no?" QT "+t.no:""}</i>`:""}${t.s==="t"&&t.v==="u"?'<i class="p chk">Check the fact first</i>':""}${t.rb?`<i class="p day">Record by ${fmtD(t.rb)}</i>`:""}${t.ex?`<i class="p day">Expires ${fmtD(t.ex)}</i>`:""}`;
+const row=t=>{
+  const ctx=[G!=="a"?AR[t.a]:"",G!=="c"&&t.c!==AR[t.a]?t.c:"",G==="a"&&t.w==="home"?"":"" ].filter(Boolean).join(" · ");
+  return `<label data-id="${t.id}"${t.s!=="t"?' class="was"':""}><input type="checkbox"${S[t.id]?" checked":""}${t.s!=="t"?" disabled":""}><span><span class="t">${esc(t.t)}</span><em>${pills(t)}${esc(ctx)}</em></span><button class="rb star" type="button" aria-label="Shortlist">${ST[t.id]?"★":"☆"}</button><button class="rb info" type="button" aria-label="Notes for this tip">i</button></label>`;
+};
+const render=()=>{
+  let m=T.filter(t=>match(t));
+  const filmed=m.filter(t=>S[t.id]).length;
+  if(H)m=m.filter(t=>!S[t.id]||t.s!=="t");
+  const by={};m.forEach(t=>{(by[GK[G](t)]=by[GK[G](t)]||[]).push(t)});
+  const keys=(GO[G]||Object.keys(by).sort((x,y)=>by[y].length-by[x].length||x.localeCompare(y))).filter(k=>by[k]);
+  list.innerHTML=keys.map(k=>{const fk=G+"_"+k,ss=by[k].sort(cmp);
+    return `<section data-k="${esc(fk)}"${F[fk]?' class="shut"':""}><h2 role="button" tabindex="0"><span><b class="chev"></b>${esc(GN[G](k))}</span><small>${ss.length}</small></h2><div class="body">${ss.map(row).join("")}</div></section>`}).join("");
+  document.getElementById("none").hidden=m.length>0;
+  const all=T.filter(t=>t.s==="t").length,tk=T.filter(t=>S[t.id]&&t.s==="t").length;
+  document.getElementById("cnt").textContent=m.length+" showing · "+all+" to film · "+tk+" ticked on this phone";
+  hb.textContent=(H?"Show ticked (":"Hide ticked (")+filmed+")";
+  chips();
+  document.querySelectorAll("#st button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===FS.st));
+  document.querySelectorAll("#grp button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===G));
+};
+const CH={r:RT,w:WH,a:AR,x:XF};
+const chips=()=>{
+  document.querySelectorAll(".chips").forEach(box=>{const g=box.dataset.g;
+    box.innerHTML=Object.keys(CH[g]).map(k=>{const n=T.filter(t=>match(t,g,[k])).length,on=FS[g].includes(k);
+      return `<button class="chip${n||on?"":" zero"}" data-k="${k}" aria-pressed="${on}">${esc(CH[g][k])}<small>${n}</small></button>`}).join("")});
+  const act=["r","w","a","x"].flatMap(g=>FS[g].map(k=>CH[g][k]));
+  document.getElementById("fsum").textContent=act.length?act.join(" · "):"None on";
+  document.getElementById("clr").disabled=!act.length;
+};
+const saveF=()=>sv("filt",FS);
+document.getElementById("fl").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const g=c.parentNode.dataset.g,k=c.dataset.k,i=FS[g].indexOf(k);if(i<0)FS[g].push(k);else FS[g].splice(i,1);saveF();render()});
+document.getElementById("clr").addEventListener("click",()=>{FS.r=[];FS.w=[];FS.a=[];FS.x=[];saveF();render()});
+document.getElementById("st").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;FS.st=b.dataset.v;saveF();render();scrollTo(0,0)});
+document.getElementById("grp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;G=b.dataset.v;sv("group",G);render();scrollTo(0,0)});
+hb.addEventListener("click",()=>{H=!H;sv("hide",H);render()});
+document.getElementById("fold").addEventListener("click",e=>{const ss=[...list.querySelectorAll("section")],shut=ss.some(x=>!x.classList.contains("shut"));ss.forEach(x=>{if(shut)F[x.dataset.k]=1;else delete F[x.dataset.k]});sv("fold",F);render();e.target.textContent=shut?"Open all groups":"Close all groups"});
+let ut=0;const undo=(msg,fn)=>{ub.querySelector("span").textContent=msg;ub.hidden=false;ub.onclick=e=>{if(e.target.tagName!=="BUTTON")return;fn();ub.hidden=true;clearTimeout(ut)};clearTimeout(ut);ut=setTimeout(()=>{ub.hidden=true},5000)};
+const setTick=(id,v)=>{if(v)S[id]=new Date().toISOString().slice(0,10);else delete S[id];sv("tick",S)};
+const setStar=(id,v)=>{if(v)ST[id]=1;else delete ST[id];sv("star",ST)};
+const foldH=h=>{const x=h.closest("section"),k=x.dataset.k,shut=!x.classList.contains("shut");x.classList.toggle("shut",shut);if(shut)F[k]=1;else delete F[k];sv("fold",F)};
+document.querySelector("main").addEventListener("click",e=>{
+  const h=e.target.closest("h2");if(h){foldH(h);return}
+  const l=e.target.closest("#list label");if(!l)return;const id=+l.dataset.id;
+  if(e.target.closest(".info")){e.preventDefault();openInfo(id);return}
+  if(e.target.closest(".star")){e.preventDefault();setStar(id,!ST[id]);render();return}
+});
+document.querySelector("main").addEventListener("keydown",e=>{const h=e.target.closest("h2");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();foldH(h)}});
+list.addEventListener("change",e=>{const c=e.target;if(c.type!=="checkbox")return;const id=+c.closest("label").dataset.id,v=c.checked,t=byId(id);setTick(id,v);
+  setTimeout(render,H?700:0);undo((v?"Filmed: ":"Unticked: ")+t.t,()=>{setTick(id,!v);render()})});
+const sh=document.getElementById("sheet");let cur=0;
+const openInfo=id=>{const t=byId(id);cur=id;
+  sh.querySelector("h4").textContent=t.t;sh.querySelector(".pl").innerHTML=pills(t);
+  const f=[["Notes",t.n],["Where to film",AR[t.a]],["When",WH[t.w]],["Category",t.c],["Fact check",t.s!=="t"?"":t.v==="u"?"Not verified yet. Check it before you film.":t.v==="v"?"Verified":"Not needed"],["Record by",t.rb],["Expires",t.ex],["Status",SN[t.s]+(t.no?", QT "+t.no:"")+(S[id]?", ticked on this phone "+S[id]:"")],["rCRM id",String(t.id)+(t.se&&t.se!=="quick_tip"?" ("+t.se+")":"")]].filter(r=>r[1]);
+  sh.querySelector("dl").innerHTML=f.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+  const tb=sh.querySelector("[data-a=tick]");tb.textContent=S[id]?"Untick":"Filmed";tb.hidden=t.s!=="t";
+  sh.querySelector("[data-a=star]").textContent=ST[id]?"Unstar":"★ Shortlist";sh.hidden=false};
+sh.addEventListener("click",e=>{const a=e.target.dataset.a;if(e.target===sh||a==="close"){sh.hidden=true;return}
+  if(a==="tick"){const v=!S[cur],id=cur,t=byId(id);setTick(id,v);sh.hidden=true;render();undo((v?"Filmed: ":"Unticked: ")+t.t,()=>{setTick(id,!v);render()})}
+  if(a==="star"){setStar(cur,!ST[cur]);sh.hidden=true;render()}});
+document.getElementById("q").addEventListener("input",e=>{Q=e.target.value.trim().toLowerCase();render()});
+const adds=()=>{document.getElementById("adds").innerHTML=AD.map(x=>`<label data-a="${x.id}"><span><span class="t">${esc(x.t)}</span></span><button class="del" type="button" aria-label="Delete this idea">×</button></label>`).join("");document.querySelector("#addsec h2 small").textContent=AD.length||""};
+document.querySelector(".add").addEventListener("submit",e=>{e.preventDefault();const i=e.target.elements.t,t=i.value.trim();if(!t)return;AD.push({id:"a"+Date.now(),t});sv("add",AD);i.value="";adds()});
+document.getElementById("adds").addEventListener("click",e=>{const d=e.target.closest(".del");if(!d)return;e.preventDefault();const id=d.closest("label").dataset.a,x=AD.find(y=>y.id===id);if(!confirm("Delete \""+x.t+"\"?"))return;AD=AD.filter(y=>y.id!==id);sv("add",AD);adds()});
+document.getElementById("copy").addEventListener("click",async()=>{
+  const ln=t=>"- #"+t.id+" "+t.t,fm=T.filter(t=>S[t.id]&&t.s==="t"),sl=T.filter(t=>ST[t.id]&&!S[t.id]&&t.s==="t");
+  const txt="Quick tips from the phone, "+new Date().toLocaleString()+" (data "+GEN+")\n\nFILMED ("+fm.length+")\n"+(fm.map(t=>ln(t)+" ["+S[t.id]+"]").join("\n")||"None")+"\n\nSHORTLIST, NOT FILMED ("+sl.length+")\n"+(sl.map(ln).join("\n")||"None")+"\n\nNEW IDEAS ("+AD.length+")\n"+(AD.map(x=>"- "+x.t).join("\n")||"None");
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(e2){}a.remove()}
+  const b=document.getElementById("copy");b.textContent=ok?"Copied. Paste it to Claude":"Copy failed";setTimeout(()=>{b.textContent="Copy filmed and new ideas"},2500)});
+document.getElementById("reset").addEventListener("click",()=>{if(!confirm("Clear every filmed tick? Stars and new ideas stay."))return;S={};sv("tick",S);render()});
+const fl=document.getElementById("fl");if(F.filters)fl.classList.add("shut");if(F.add)document.getElementById("addsec").classList.add("shut");
+const hh=()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");hh();addEventListener("resize",hh);
+adds();render();
+const off=document.getElementById("off"),tail=" Version "+VER+", tips as of "+GEN+".";
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{off.textContent="Saved on this phone. Works with no internet."+tail}).catch(()=>{off.textContent="Offline copy NOT saved. Open this once with internet."+tail});
+  if(navigator.serviceWorker.controller){let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()})}
+}else{off.textContent="This browser cannot save an offline copy."+tail}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+}
+</script></body></html>

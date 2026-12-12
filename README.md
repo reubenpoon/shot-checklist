@@ -20,3 +20,14 @@ The sailing shot checklist as an offline home-screen web app for the iPhone.
 ## Icons
 
 `python3 make_icons.py .` redraws `icon-180.png` and `icon-512.png`.
+
+## Quick tips page (`tips/`)
+
+A second home-screen app ("Tips", gold icon) at `https://reubenpoon.github.io/shot-checklist/tips/`: every rCRM quick tip, filtered by Rating x When x Area (pick chips from several rows to cross them), grouped by Area, When, Rating or Category.
+
+- `tips/index.html` is GENERATED. Edit `tips/template.html`, then `python3 tips/build.py --bump` (reads `Claude/Quick Tips (Live).csv`, bumps `tips-vN` in `tips/sw.js` and the page's `VER` together), commit, `git push`. Refresh it before each sailing so new tips are on the phone.
+- `tips/tags.json` is `{tip id: [area, when]}` for to-film tips, assigned by judgment (rCRM has no area or sea-day field). `build.py` lists to-film tips that are not in it (area then guessed from the category): have a Sonnet subagent tag those and add them. Area keys are `AREAS` in `build.py`; when keys are `sea portday emb deb any home`.
+- A day filter (Sea day, Port day, Embark, Debark) also shows the Any day tips, day-only ones first.
+- Phone-only state under the `qt1` prefix: `tick` (filmed, with the date), `star` (shortlist), `add` (new ideas), `filt`, `group`, `fold`, `hide`. Ids are rCRM ids, so ticks survive a data refresh. "Copy filmed and new ideas" is how the list reaches Claude; nothing syncs.
+- Public page: `build.py` leaves out Source (viewer names), verified-source text and URLs, and scrubs emails and cabin numbers from notes.
+- Both pages share one origin, so they share cache storage and localStorage. `tips/sw.js` deletes only `tips-` caches. The shot checklist's `sw.js` still deletes EVERY other cache when a new version activates: when it next changes (v7), make its activate filter `k.startsWith("shots-")` too.

@@ -1,9 +1,11 @@
 """Draws the home-screen icons (blue square, white tick) with the standard library only.
-Usage: python3 make_icons.py <output folder>"""
+Usage: python3 make_icons.py <output folder> [gold]   (gold = the Tips icon: gold square, blue tick)"""
 import struct, sys, zlib, os
 
 BLUE = (10, 58, 135)
 WHITE = (255, 255, 255)
+if len(sys.argv) > 2 and sys.argv[2] == "gold":
+    BLUE, WHITE = (245, 183, 0), (10, 58, 135)
 
 
 def dist(px, py, ax, ay, bx, by):
