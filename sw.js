@@ -1,5 +1,5 @@
 // Offline copy of the checklist. Bump V whenever index.html changes.
-const V = "shots-v4";
+const V = "shots-v5";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
