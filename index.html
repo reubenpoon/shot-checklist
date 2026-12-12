@@ -11,106 +11,211 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Radiance Dec 12 to 17 shot checklist</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f2f6fc,#071a3d);--card:light-dark(#fff,#0c2a5e);--ink:light-dark(#0a1f44,#eef4ff);--mut:light-dark(#5a6b88,#a9bbd9);--blue:#0A3A87;--sky:#89C5F0;--red:light-dark(#E31837,#ff6b81)}
+:root{color-scheme:light dark;--bg:light-dark(#f2f6fc,#071a3d);--card:light-dark(#fff,#0c2a5e);--ink:light-dark(#0a1f44,#eef4ff);--mut:light-dark(#5a6b88,#a9bbd9);--blue:#0A3A87;--sky:#89C5F0;--red:light-dark(#E31837,#ff6b81);--gold:#f5b700;--hh:200px}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,sans-serif;overflow-x:clip}
-header{background:var(--blue);color:#fff;padding:calc(env(safe-area-inset-top) + 20px) 16px 18px;position:sticky;top:0;z-index:2}
-header div,main{max-width:760px;margin:0 auto}
-h1{font:800 28px/1.1 system-ui,sans-serif;margin:0 0 4px}
-header p{margin:0;color:var(--sky)}
-#tot{height:10px;background:#062860;border-radius:5px;margin-top:12px;overflow:hidden}#tot i{display:block;height:100%;background:var(--sky);width:0}
-main{padding:16px 16px calc(env(safe-area-inset-bottom) + 24px)}
-section{background:var(--card);border-radius:14px;padding:16px;margin-bottom:16px}
+header{background:var(--blue);color:#fff;padding:calc(env(safe-area-inset-top) + 16px) 16px 14px;position:sticky;top:0;z-index:2}
+header>div,main{max-width:760px;margin:0 auto}
+#top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font:800 22px/1.1 system-ui,sans-serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header p{margin:4px 0 0;color:var(--sky)}
+#tot{height:10px;background:#062860;border-radius:5px;margin-top:10px;overflow:hidden}#tot i{display:block;height:100%;background:var(--sky);width:0}
+main{padding:16px 16px calc(env(safe-area-inset-bottom) + 90px)}
+section{background:var(--card);border-radius:14px;padding:16px;margin-bottom:16px;scroll-margin-top:calc(var(--hh) + 8px)}
 h2{font:800 22px/1.15 system-ui,sans-serif;margin:-16px;padding:16px;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+h2 small{font:600 15px system-ui;color:var(--mut);flex:none}
 .chev{display:inline-block;width:0;height:0;border:7px solid transparent;border-left:10px solid currentColor;border-right:0;margin-right:10px;transition:transform .15s;transform:rotate(90deg)}
 section.shut .chev{transform:none}section.shut .body{display:none}
 .body{margin-top:16px}
-label em{display:block;font:normal 13px/1.3 system-ui;color:var(--mut);margin-top:3px}
-label em i{font-style:normal;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:1px 6px;margin-right:6px}
-#ctl{display:flex;gap:8px;margin-top:12px}
-#view{display:flex;flex:1.2;border:1px solid var(--sky);border-radius:10px;overflow:hidden}
-#view button{flex:1;border:0;border-radius:0;color:#fff;padding:10px 6px}
-#view button[aria-pressed=true]{background:var(--sky);color:#062860}
-#alldone{text-align:center;color:var(--mut);padding:24px 0}
-h2 small{font:600 15px system-ui;color:var(--mut);flex:none}
 h3{font:700 16px system-ui,sans-serif;color:var(--red);margin:16px 0 4px;text-transform:uppercase;letter-spacing:.03em}
-label{display:flex;gap:14px;align-items:flex-start;padding:11px 0;min-height:48px;cursor:pointer;border-top:1px solid color-mix(in srgb,var(--mut) 20%,transparent);-webkit-tap-highlight-color:transparent}
-input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--blue)}
-label:has(input:checked) span{text-decoration:line-through;color:var(--mut)}
-.rule{background:var(--sky);color:#062860;font-weight:600;border-radius:10px;padding:10px 14px;margin-bottom:16px}
-button{font:600 15px system-ui;padding:10px 16px;border-radius:10px;border:1px solid var(--mut);background:transparent;color:var(--ink);min-height:44px}
+label{display:flex;gap:14px;align-items:flex-start;padding:11px 0;min-height:48px;cursor:pointer;border-top:1px solid color-mix(in srgb,var(--mut) 20%,transparent);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+label>span{flex:1}
+input[type=checkbox]{width:26px;height:26px;flex:none;margin:0;accent-color:var(--blue)}
+label:has(input:checked) .t{text-decoration:line-through;color:var(--mut)}
+label em{display:block;font:normal 13px/1.3 system-ui;color:var(--mut);margin-top:3px}
+.p{display:inline-block;font:700 12px/1.5 system-ui;border-radius:6px;padding:0 6px;margin:3px 6px 0 0;font-style:normal}
+.p.day{color:#fff;background:var(--red)}
+.p.th{color:#062860;background:var(--gold)}
+.p.sk{display:none;color:#fff;background:var(--mut)}
+label.skip .t{color:var(--mut);font-style:italic}label.skip .p.sk{display:inline-block}label.skip input{opacity:.35}
+.del{margin-left:auto;min-height:36px;padding:4px 12px;flex:none}
+.rule{background:var(--sky);color:#062860;font-weight:600;border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 12px}
+button{font:600 15px system-ui;padding:10px 16px;border-radius:10px;border:1px solid var(--mut);background:transparent;color:var(--ink);min-height:44px;-webkit-tap-highlight-color:transparent}
+#today{border-color:var(--sky);color:#fff;padding:6px 14px;flex:none}
+#ctl{display:flex;gap:8px;margin-top:12px}
+#view{display:flex;flex:1.6;border:1px solid var(--sky);border-radius:10px;overflow:hidden}
+#view button{flex:1;border:0;border-radius:0;color:#fff;padding:10px 4px}
+#view button[aria-pressed=true]{background:var(--sky);color:#062860}
+#hide{flex:1;border-color:var(--sky);color:#fff;padding:10px 6px}
+#q{width:100%;font:17px system-ui;padding:11px 14px;border-radius:10px;border:1px solid var(--mut);background:var(--card);color:var(--ink);margin-bottom:12px;min-height:44px}
+.add{display:flex;gap:8px;margin-bottom:8px}.add input{flex:1;font:17px system-ui;padding:10px 12px;border-radius:10px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);min-height:44px}
+.b5{background:color-mix(in srgb,var(--sky) 18%,transparent);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.b5 summary{font:800 15px system-ui;color:var(--sky);cursor:pointer;min-height:28px;text-transform:uppercase;letter-spacing:.03em}
+.b5 b{display:block;font:700 13px system-ui;color:var(--red);margin-top:10px;text-transform:uppercase}
+.b5 ol{margin:4px 0 0;padding-left:22px;font-size:15px}
+#alldone{text-align:center;color:var(--mut);padding:24px 0}
+#tools{display:flex;gap:8px;flex-wrap:wrap}
 #off{margin:14px 0 0;color:var(--mut);font-size:14px}
-#hide{flex:1;border-color:var(--sky);color:#fff;padding:10px 8px}
+#undo{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:736px;margin:0 auto;background:#062860;color:#fff;border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;z-index:3;box-shadow:0 4px 18px #0006}
+#undo span{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#undo button{color:var(--sky);border-color:var(--sky)}
+[hidden]{display:none!important}
 body.hide label.done,body.hide .g.done,body.hide section.done{display:none}
+label.nomatch,section.nomatch,.g.nomatch{display:none}
+body.searching section.shut .body{display:block}body.searching .b5{display:none}
 </style></head><body>
-<header><div><h1>Radiance, Dec 12 to 17</h1><p id="cnt">Shot checklist</p><div id="tot"><i></i></div><div id="ctl"><span id="view"><button data-v="day">By day</button><button data-v="area">By area</button></span><button id="hide"></button></div></div></header>
+<header><div><div id="top"><h1>Radiance, Dec 12 to 17</h1><button id="today">Today</button></div><p id="cnt">Shot checklist</p><div id="tot"><i></i></div><div id="ctl"><span id="view"><button data-v="day">Day</button><button data-v="area">Area</button><button data-v="video">Video</button></span><button id="hide"></button></div></div></header>
 <main>
 <div class="rule">All sailing: every dish you eat gets a hero shot.</div>
+<input id="q" type="search" placeholder="Search shots (atrium, thumbnail, 76...)" autocomplete="off">
+<p class="hint">Tap a shot to tick it. Hold a shot to mark it skipped.</p>
 <div id="days"></div>
 <p id="alldone" hidden>Every shot is ticked.</p>
-<button id="reset">Clear all ticks</button>
+<div id="tools"><button id="copy">Copy what is left</button><button id="reset">Clear all ticks</button></div>
 <p id="off">Checking offline copy...</p>
 </main>
+<div id="undo" hidden><span></span><button>Undo</button></div>
 <script>
 {
-// Each shot: [text, area key, day-only badge]. Ids stay positional on D (c{day}_{group}_{shot}), so never reorder or insert mid-list; append only.
+// Each shot: [text, area key, video key, day-only badge?]. Ids stay positional on D (c{day}_{group}_{shot}), so once anything is ticked, append only.
 const A={home:"Home",term:"Terminal",cab:"My Cabin",suite:"Captain's Suite",bal:"Borrowed balcony",atr:"Atrium",bar:"Bars and Guest Services",mdr:"MDR",lido:"Lido and free venues",spec:"Specialty dining",pool:"Pool deck and outdoors",kids:"Kids",thea:"Theater",ser:"Serenity",hall:"Hallways",hub:"HUB app (screen recordings)",cam:"To camera, anywhere",any:"Anywhere"};
+const VD={v25:"Christmas (25), upload due Dec 18",v78:"New rules 2027 (78)",v76:"Worth It? (76)",v68:"Captain's Suite (68)",v68s:"Worst cabin Short (68)",v49:"Kids clubs (49)",v50:"Cabin door (50)",v63:"Night one to camera (63)",emb:"Embark tips Short",must:"5 Must-Try Foods Short",menu:"New menu food",fbvo:"FB VO pilot",deb:"Debark tips Short",qt:"Quick tips"};
 const D=[
-["Fri Dec 11, at home",[["New rules 2027 (78)",[["Your bag flat against a tape measure, 16 x 24 in readable","home"]]]]],
+["Fri Dec 11, at home",[["New rules 2027 (78)",[["Your bag flat against a tape measure, 16 x 24 in readable","home","v78"]]]],"2026-12-11"],
 ["Sat Dec 12, embark",[
-["Terminal",[["Porters taking bags, plus any luggage or wagon signs (78)","term","Embark day"],["Embark tips Short: bag drop, security, HUB boarding pass","term","Embark day"],["Embark tips: first walk on, MDR vs Lido lunch, cabin-ready time, e-muster, sail-away, one extra tip","term","Embark day"],["Ship exterior at the pier (Worth It 76)","term","Embark or debark"]]],
-["New rules 2027 (78)",[["Crew Love sticker on the front of your Sail & Sign card","cab"],["Any cabin card about Crew Love or prepaid gratuities","cab"],["Order drinks before muster check-in: film the limit message","bar","Embark, before muster"],["Ask a bartender AND Guest Services: drink cap before muster, which ships are in the sticker pilot","bar"],["Note e-muster or full drill","any","Embark day"],["Thumbnail: card or folio in hand, a charge line readable","cab"]]],
-["Captain's Suite (68)",[["Thumbnail photos: living room wide, empty, then you in it","suite"],["One line to camera: the one thing that surprised you","suite"],["Balcony over the bridge: 10 s locked static wide","suite"],["Sofa bed and window switches, moving","suite"],["Whirlpool with jets running","suite"],["Close-ups: pillow-top, 2 big waters, Elemis or wall pumps","suite"],["Posted floor plan or size","suite"],["Corridor walk to the suite door","suite"]]],
-["Kids clubs (49)",[["Thumbnail: you beside the Camp Ocean sign","kids"],["Camp Ocean, Circle C, Club O2 signs with ages, open","kids"],["Camp Ocean play rooms, empty","kids"],["Hours, Night Owls price sign, registration desk, blank wristband or form","kids"]]],
-["Your cabin",[["Full walk-through (76)","cab"],["Magnet onto the bare door, hold 3 s (50)","cab","Embark, bare door"],["Night-one take to camera: what I am hoping for (63)","cab","First night"]]],
-["Borrowed balcony (68)",[["Balcony cabin tour pass plus details","bal"]]],
-["Christmas (25)",[["By the atrium tree, horizontal, first night: how it feels to be on a ship the week before Christmas, 10 to 20 s. Upload due Dec 18","atr","First night, upload due Dec 18"]]],
-["Evening",[["Atrium (76)","atr"],["MDR dinner service (76)","mdr"],["New menu starters: plate and first bite","mdr"],["Sail-away from Long Beach (76)","pool","Embark sail-away"]]]]],
+["Terminal",[["Porters taking bags, plus any luggage or wagon signs (78)","term","v78","Embark day"],["Embark tips Short: bag drop, security, HUB boarding pass","term","emb","Embark day"],["Embark tips: first walk on, MDR vs Lido lunch, cabin-ready time, e-muster, sail-away, one extra tip","term","emb","Embark day"],["Ship exterior at the pier (Worth It 76)","term","v76","Embark or debark"]]],
+["New rules 2027 (78)",[["Crew Love sticker on the front of your Sail & Sign card","cab","v78"],["Any cabin card about Crew Love or prepaid gratuities","cab","v78"],["Order drinks before muster check-in: film the limit message","bar","v78","Embark, before muster"],["Ask a bartender AND Guest Services: drink cap before muster, which ships are in the sticker pilot","bar","v78"],["Note e-muster or full drill","any","v78","Embark day"],["Thumbnail: card or folio in hand, a charge line readable","cab","v78"]]],
+["Captain's Suite (68)",[["Thumbnail photos: living room wide, empty, then you in it","suite","v68"],["One line to camera: the one thing that surprised you","suite","v68"],["Balcony over the bridge: 10 s locked static wide","suite","v68"],["Sofa bed and window switches, moving","suite","v68"],["Whirlpool with jets running","suite","v68"],["Close-ups: pillow-top, 2 big waters, Elemis or wall pumps","suite","v68"],["Posted floor plan or size","suite","v68"],["Corridor walk to the suite door","suite","v68"]]],
+["Kids clubs (49)",[["Thumbnail: you beside the Camp Ocean sign","kids","v49"],["Camp Ocean, Circle C, Club O2 signs with ages, open","kids","v49"],["Camp Ocean play rooms, empty","kids","v49"],["Hours, Night Owls price sign, registration desk, blank wristband or form","kids","v49"]]],
+["Your cabin",[["Full walk-through (76)","cab","v76"],["Magnet onto the bare door, hold 3 s (50)","cab","v50","Embark, bare door"],["Night-one take to camera: what I am hoping for (63)","cab","v63","First night"]]],
+["Borrowed balcony (68)",[["Balcony cabin tour pass plus details","bal","v68"]]],
+["Christmas (25)",[["By the atrium tree, horizontal, first night: how it feels to be on a ship the week before Christmas, 10 to 20 s. Upload due Dec 18","atr","v25","First night, upload due Dec 18"]]],
+["Evening",[["Atrium (76)","atr","v76"],["MDR dinner service (76)","mdr","v76"],["New menu starters: plate and first bite","mdr","menu"],["Sail-away from Long Beach (76)","pool","v76","Embark sail-away"]]]],"2026-12-12"],
 ["Sun Dec 13, sea day",[
-["Food",[["Sea Day Brunch: room wide, every plate, the menu","mdr","Sea days only"],["Free venues: hours board plus one hero plate at Guy's, Big Chicken, Deli, Pizzeria, Pig & Anchor","lido"],["HUB screen recording: Chef's Table, Fahrenheit 555, Cucina, Seafood Shack prices, dining times","hub"],["Must-try 1 to 3: MDR, Lido, Guy's, close-up, bite, verdict","lido"],["Unexpected mains: plate and what surprised you","mdr"],["A dessert or brunch plate","mdr"]]],
-["Worth It? (76)",[["Ship exterior at sea","pool"],["Pool deck in sun","pool"],["Lido at peak time","lido"],["Main theater","thea"],["Serenity","ser"],["THE BAD: a crowded spot or line","any"],["THE HORRIBLE: anything broken, worn or under repair","any"]]],
-["Kids facilities (49)",[["HUB: Camp Ocean schedule and Night Owls screen","hub"],["Ropes course, mini golf, arcade, WaterWorks with diaper rule sign","kids"]]],
-["Worst cabin Short (68)",[["HUB deck plan screen","hub"],["Hallway under or over a noisy venue","hall"],["Far-forward low-deck hallway","hall"],["Any obstructed-view cabin you can see inside","hall"],["To camera: naming the worst cabin","cam"]]]]],
+["Food",[["Sea Day Brunch: room wide, every plate, the menu","mdr","fbvo","Sea days only"],["Free venues: hours board plus one hero plate at Guy's, Big Chicken, Deli, Pizzeria, Pig & Anchor","lido","fbvo"],["HUB screen recording: Chef's Table, Fahrenheit 555, Cucina, Seafood Shack prices, dining times","hub","fbvo"],["Must-try 1 to 3: MDR, Lido, Guy's, close-up, bite, verdict","lido","must"],["Unexpected mains: plate and what surprised you","mdr","menu"],["A dessert or brunch plate","mdr","menu"]]],
+["Worth It? (76)",[["Ship exterior at sea","pool","v76"],["Pool deck in sun","pool","v76"],["Lido at peak time","lido","v76"],["Main theater","thea","v76"],["Serenity","ser","v76"],["THE BAD: a crowded spot or line","any","v76"],["THE HORRIBLE: anything broken, worn or under repair","any","v76"]]],
+["Kids facilities (49)",[["HUB: Camp Ocean schedule and Night Owls screen","hub","v49"],["Ropes course, mini golf, arcade, WaterWorks with diaper rule sign","kids","v49"]]],
+["Worst cabin Short (68)",[["HUB deck plan screen","hub","v68s"],["Hallway under or over a noisy venue","hall","v68s"],["Far-forward low-deck hallway","hall","v68s"],["Any obstructed-view cabin you can see inside","hall","v68s"],["To camera: naming the worst cabin","cam","v68s"]]]],"2026-12-13"],
 ["Tue Dec 15, sea day",[
-["Food",[["Posted menus with prices: Fahrenheit 555, Cucina del Capitano, Seafood Shack","spec"],["Must-try 4: BlueIguana or Pig & Anchor","lido"],["Must-try 5: room service or late-night","cab"],["Lobster or another signature plate","mdr"]]],
-["Worth It? verdicts (76)",[["To camera: the GOOD","cam"],["To camera: the BAD","cam"],["To camera: the HORRIBLE","cam"]]]]],
-["Thu Dec 17, debark",[["Debark tips Short",[["Announcement or app notice with times","hub","Debark eve"],["Waiting area","term","Debark"],["The walk off and scan-out","term","Debark"],["Terminal exit","term","Debark"]]]]],
-["Any day",[["Quick tips",[["Film any quick tip you notice; vertical with speech","any"]]]]]
+["Food",[["Posted menus with prices: Fahrenheit 555, Cucina del Capitano, Seafood Shack","spec","fbvo"],["Must-try 4: BlueIguana or Pig & Anchor","lido","must"],["Must-try 5: room service or late-night","cab","must"],["Lobster or another signature plate","mdr","menu"]]],
+["Worth It? verdicts (76)",[["To camera: the GOOD","cam","v76"],["To camera: the BAD","cam","v76"],["To camera: the HORRIBLE","cam","v76"]]]],"2026-12-15"],
+["Thu Dec 17, debark",[["Debark tips Short",[["Announcement or app notice with times","hub","deb","Debark eve"],["Waiting area","term","deb","Debark"],["The walk off and scan-out","term","deb","Debark"],["Terminal exit","term","deb","Debark"]]]],"2026-12-17"],
+["Any day",[["Quick tips",[["Film any quick tip you notice; vertical with speech","any","qt"]]]],""]
 ];
-const K="rad2612v1";let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+// The lock screen wallpapers (Shot List Wallpapers/Radiance 2612), keyed by day index.
+const B5={
+1:[["Captain's Suite: Big 5",["Thumbnail PHOTOS: living room wide with NOBODY in it, then you in it","One line to camera, inside the suite: the one thing that surprised you, good or bad","Balcony: set the phone DOWN, 10 s locked static wide","Sofa bed switch and window switch, MOVING","Whirlpool tub with the jets RUNNING"]],
+["Captain's Suite: details",["Close-ups: pillow-top, 2 big waters","Elemis bottles? October shows wall pumps. Film what is there","Any posted floor plan or size: PHOTO","Corridor walk to the door (October starts AT the door)"]],
+["Embark: terminal",["Porters taking bags + any luggage or wagon signs","Embark tips: bag drop, security, HUB check-in","First walk onto the ship + ship exterior at pier","Camp Ocean, Circle C, O2 signs with ages, OPEN","Kids: empty rooms, hours, Night Owls price, desk"]],
+["Embark: new rules",["Crew Love sticker on your Sail & Sign card","Order drinks before muster: film the limit message","Ask bartender AND Guest Services: drink cap number, which ships in sticker pilot","E-muster or full drill? Film the station","Thumbnail: card or folio, charge line readable"]],
+["Embark: cabin + night",["Cabin full walk-through + magnet on the door, hold 3 s","Cabin to camera, night one: what I am hoping for","By the atrium tree, horizontal: how it feels the week before Christmas. Due Dec 18","Borrowed balcony tour pass","Sail-away + MDR dinner service + new starters"]]],
+2:[["Sea day: food",["Sea Day Brunch: room wide, every plate, the menu","Free venues: hours board + one hero plate each","Must-try dishes: MDR, Lido, Guy's, bite + verdict","HUB recording: Chef's Table + upcharge prices","Unexpected main + a dessert"]],
+["Sea day: ship",["Ship at sea, pool in sun, Lido at peak, theater, Serenity","THE BAD: a line. THE HORRIBLE: anything broken","Ropes, mini golf, arcade, WaterWorks diaper sign","Worst cabin: deck plan, noisy halls, obstructed view","To camera: naming the worst cabin"]]],
+3:[["Tue sea day",["Posted menus with prices: 555, Cucina, Seafood Shack","Must-try 4 and 5: Pig & Anchor + room service","Lobster or another signature plate","Worth It? verdicts to camera: the GOOD, the BAD, the HORRIBLE","Quick tips: whatever you noticed this week"]]],
+4:[["Thu debark",["Debark notice with times","Waiting area","The walk off + scan-out","Terminal exit"]]]
+};
+const K="rad2612v1";
 const ld=(k,d)=>{try{const v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const short=d=>d.split(",")[0];
-// Flat list: one entry per shot, same ids in every grouping.
-const L=[];D.forEach(([d,gs],i)=>gs.forEach(([g,its],j)=>its.forEach(([t,a,o],k)=>L.push({id:`c${i}_${j}_${k}`,t,a,o,d,g}))));
+let S=ld("",{});if(!S||typeof S!=="object")S={};
+let SK=ld("skip",{});if(!SK||typeof SK!=="object")SK={};
+let AD=ld("add",[]);if(!Array.isArray(AD))AD=[];
+let F=ld("fold",{});if(!F||typeof F!=="object")F={};
+let V=ld("view","day");if(!["day","area","video"].includes(V))V="day";
 let H=false;try{H=localStorage.getItem(K+"hide")==="1"}catch(e){}
-let V=ld("view","day");if(!["day","area"].includes(V))V="day";
-let F=ld("fold",{});if(typeof F!=="object"||!F)F={};
-const box=document.getElementById("days"),hb=document.getElementById("hide"),vb=[...document.querySelectorAll("#view button")];
-const sec=(key,title,body,n)=>`<section data-k="${key}"${F[key]?' class="shut"':""}><h2 role="button" tabindex="0" aria-expanded="${!F[key]}"><span><b class="chev"></b>${esc(title)}</span><small></small></h2><div class="body">${body}</div></section>`;
-const row=(s,ctx)=>`<label><input type="checkbox" id="${s.id}"${S[s.id]?" checked":""}><span>${esc(s.t)}${ctx?`<em>${s.o?`<i>${esc(s.o)}</i>`:""}${esc(short(s.d)+" · "+s.g)}</em>`:""}</span></label>`;
+let Q="";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const short=d=>d.split(",")[0];
+const BASE=[];D.forEach(([d,gs],i)=>gs.forEach(([g,its],j)=>its.forEach(([t,a,v,o],k)=>BASE.push({id:`c${i}_${j}_${k}`,t,a,v,o,d,g,di:i}))));
+let L=[];const build=()=>{L=BASE.concat(AD.map(x=>({id:x.id,t:x.t,a:"add",v:"add",d:"Added on board",g:"Added on board",di:-1,added:true})))};build();
+const byId=id=>L.find(s=>s.id===id);
+const box=document.getElementById("days"),hb=document.getElementById("hide"),vb=[...document.querySelectorAll("#view button")],ub=document.getElementById("undo");
+const today=()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")};
+const todayIdx=()=>{const t=today();return D.findIndex(x=>x[2]&&x[2]>=t)};
+const sec=(key,title,body)=>`<section data-k="${key}"${F[key]?' class="shut"':""}><h2 role="button" tabindex="0" aria-expanded="${!F[key]}"><span><b class="chev"></b>${esc(title)}</span><small></small></h2><div class="body">${body}</div></section>`;
+const row=s=>{
+  let ctx="";
+  if(V==="area")ctx=s.added?"":short(s.d)+" · "+s.g;
+  else if(V==="video")ctx=s.added?"":short(s.d)+" · "+A[s.a];
+  const pills=`${/^thumbnail/i.test(s.t)?'<i class="p th">Thumbnail, must get</i>':""}${s.o?`<i class="p day">${esc(s.o)}</i>`:""}<i class="p sk">Skipped</i>`;
+  return `<label data-id="${s.id}"${SK[s.id]?' class="skip"':""}><input type="checkbox" id="${s.id}"${S[s.id]?" checked":""}><span><span class="t">${esc(s.t)}</span><em>${pills}${esc(ctx)}</em></span>${s.added?'<button class="del" type="button" aria-label="Delete this added shot">×</button>':""}</label>`;
+};
+const b5=i=>B5[i]?`<details class="b5" data-k="b${i}"${F["b"+i]?"":" open"}><summary>Lock screen Big 5</summary>${B5[i].map(([t,ls])=>`<b>${esc(t)}</b><ol>${ls.map(l=>`<li>${esc(l)}</li>`).join("")}</ol>`).join("")}</details>`:"";
+const addSec=()=>sec("add","Added on board",`<form class="add"><input name="t" placeholder="A shot you spotted on board" autocomplete="off" enterkeyhint="done"><button>Add</button></form><div class="g">${L.filter(s=>s.added).map(row).join("")}</div>`);
 const render=()=>{
-  let h="";
+  build();let h="";
   if(V==="day"){
-    D.forEach(([d,gs],i)=>{h+=sec("d"+i,d,gs.map(([g],j)=>`<div class="g"><h3>${esc(g)}</h3>${L.filter(s=>s.id.startsWith(`c${i}_${j}_`)).map(s=>row(s,false)).join("")}</div>`).join(""))});
+    D.forEach(([d,gs],i)=>{h+=sec("d"+i,d,b5(i)+gs.map(([g],j)=>`<div class="g"><h3>${esc(g)}</h3>${BASE.filter(s=>s.id.startsWith(`c${i}_${j}_`)).map(row).join("")}</div>`).join(""))});
   }else{
-    Object.keys(A).forEach(a=>{const ss=L.filter(s=>s.a===a);if(ss.length)h+=sec("a_"+a,A[a],`<div class="g">${ss.map(s=>row(s,true)).join("")}</div>`)});
+    const M=V==="area"?A:VD,f=V==="area"?"a":"v";
+    Object.keys(M).forEach(k=>{const ss=BASE.filter(s=>s[f]===k);if(ss.length)h+=sec(f+"_"+k,M[k],`<div class="g">${ss.map(row).join("")}</div>`)});
   }
+  h+=addSec();
   box.innerHTML=h;vb.forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===V));upd();mark();
 };
-const ins=()=>[...box.querySelectorAll("input")];
-const upd=()=>{box.querySelectorAll("section").forEach(x=>{const b=[...x.querySelectorAll("input")];x.querySelector("h2 small").textContent=b.filter(c=>c.checked).length+" of "+b.length});const t=L.filter(s=>S[s.id]).length;document.getElementById("cnt").textContent=t+" of "+L.length+" shots done";document.querySelector("#tot i").style.width=(100*t/L.length)+"%"};
-const mark=()=>{ins().forEach(c=>c.closest("label").classList.toggle("done",c.checked));box.querySelectorAll(".g,section").forEach(g=>g.classList.toggle("done",!g.querySelector("input:not(:checked)")));const t=L.filter(s=>S[s.id]).length;document.body.classList.toggle("hide",H);hb.textContent=(H?"Show ticked (":"Hide ticked (")+t+")";document.getElementById("alldone").hidden=!(H&&!box.querySelector("section:not(.done)"))};
-hb.addEventListener("click",()=>{H=!H;try{localStorage.setItem(K+"hide",H?"1":"0")}catch(e){};mark()});
+const upd=()=>{
+  box.querySelectorAll("section").forEach(x=>{const b=[...x.querySelectorAll("label")].filter(l=>!l.classList.contains("skip"));x.querySelector("h2 small").textContent=b.length?b.filter(l=>l.querySelector("input").checked).length+" of "+b.length:""});
+  const live=L.filter(s=>!SK[s.id]),t=live.filter(s=>S[s.id]).length,k=L.length-live.length;
+  document.getElementById("cnt").textContent=t+" of "+live.length+" shots done"+(k?", "+k+" skipped":"");
+  document.querySelector("#tot i").style.width=(live.length?100*t/live.length:0)+"%";
+};
+const mark=()=>{
+  box.querySelectorAll("label").forEach(l=>{l.classList.toggle("done",l.querySelector("input").checked||l.classList.contains("skip"))});
+  box.querySelectorAll(".g,section").forEach(g=>{if(g.dataset.k==="add"){g.classList.remove("done");return}g.classList.toggle("done",!g.querySelector("label:not(.done)"))});
+  document.body.classList.toggle("hide",H);
+  const n=L.filter(s=>S[s.id]||SK[s.id]).length;hb.textContent=(H?"Show done (":"Hide done (")+n+")";
+  filt();
+  document.getElementById("alldone").hidden=!(H&&!Q&&!box.querySelector("section:not(.done):not([data-k=add])"));
+};
+const filt=()=>{
+  document.body.classList.toggle("searching",!!Q);
+  box.querySelectorAll("label").forEach(l=>{let m=true;if(Q){const s=byId(l.dataset.id);m=[s.t,A[s.a]||"",s.g,VD[s.v]||"",s.d,s.o||"",/^thumbnail/i.test(s.t)?"thumbnail":""].join(" ").toLowerCase().includes(Q)}l.classList.toggle("nomatch",!m)});
+  box.querySelectorAll(".g,section").forEach(g=>{if(g.dataset.k==="add"&&!Q){g.classList.remove("nomatch");return}g.classList.toggle("nomatch",!!Q&&!g.querySelector("label:not(.nomatch)"))});
+};
+let ut=0;const undo=(msg,fn)=>{ub.querySelector("span").textContent=msg;ub.hidden=false;ub.onclick=e=>{if(e.target.tagName!=="BUTTON")return;fn();ub.hidden=true;clearTimeout(ut)};clearTimeout(ut);ut=setTimeout(()=>{ub.hidden=true},5000)};
+const setTick=(id,v)=>{S[id]=v;if(!v)delete S[id];sv("",S);const c=document.getElementById(id);if(c)c.checked=v};
+const setSkip=(id,v)=>{if(v)SK[id]=1;else delete SK[id];sv("skip",SK);const l=box.querySelector(`label[data-id="${id}"]`);if(l)l.classList.toggle("skip",v)};
+hb.addEventListener("click",()=>{H=!H;try{localStorage.setItem(K+"hide",H?"1":"0")}catch(e){}mark()});
 vb.forEach(b=>b.addEventListener("click",()=>{if(V===b.dataset.v)return;V=b.dataset.v;sv("view",V);render();scrollTo(0,0)}));
-box.addEventListener("change",e=>{const c=e.target;if(!c.matches("input"))return;S[c.id]=c.checked;sv("",S);upd();setTimeout(mark,700)});
-const fold=h=>{const x=h.closest("section"),k=x.dataset.k,shut=!x.classList.contains("shut");x.classList.toggle("shut",shut);h.setAttribute("aria-expanded",!shut);if(shut)F[k]=1;else delete F[k];sv("fold",F)};
-box.addEventListener("click",e=>{const h=e.target.closest("h2");if(h)fold(h)});
+box.addEventListener("change",e=>{const c=e.target;if(c.type!=="checkbox")return;const id=c.id,v=c.checked,wasSkip=!!SK[id];setTick(id,v);if(v&&wasSkip)setSkip(id,false);upd();setTimeout(mark,700);
+  const s=byId(id);undo((v?"Ticked: ":"Unticked: ")+s.t,()=>{setTick(id,!v);if(wasSkip)setSkip(id,true);upd();mark()})});
+// Long press marks a shot skipped (or un-skips it).
+let lp=0,lx=0,ly=0,eat=false;
+box.addEventListener("pointerdown",e=>{const l=e.target.closest("label");if(!l||e.target.closest(".del"))return;lx=e.clientX;ly=e.clientY;eat=false;clearTimeout(lp);
+  lp=setTimeout(()=>{eat=true;const id=l.dataset.id,v=!SK[id],wasTick=!!S[id];setSkip(id,v);if(v&&wasTick)setTick(id,false);upd();mark();if(navigator.vibrate)navigator.vibrate(30);
+    const s=byId(id);undo((v?"Skipped: ":"Not skipped: ")+s.t,()=>{setSkip(id,!v);if(wasTick)setTick(id,true);upd();mark()})},550)});
+box.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-lx)>10||Math.abs(e.clientY-ly)>10)clearTimeout(lp)});
+["pointerup","pointercancel","pointerleave"].forEach(t=>box.addEventListener(t,()=>clearTimeout(lp)));
+box.addEventListener("contextmenu",e=>{if(e.target.closest("label"))e.preventDefault()});
+box.addEventListener("click",e=>{
+  if(eat&&e.target.closest("label")){e.preventDefault();e.stopPropagation();eat=false;return}
+  const d=e.target.closest(".del");if(d){e.preventDefault();const id=d.closest("label").dataset.id,s=byId(id);if(!confirm("Delete \""+s.t+"\"?"))return;AD=AD.filter(x=>x.id!==id);delete S[id];delete SK[id];sv("add",AD);sv("",S);sv("skip",SK);render();return}
+  const h=e.target.closest("h2");if(h)fold(h)},true);
 box.addEventListener("keydown",e=>{const h=e.target.closest("h2");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();fold(h)}});
-document.getElementById("reset").addEventListener("click",()=>{if(!confirm("Clear every tick?"))return;S={};try{localStorage.removeItem(K)}catch(e){}render()});
+box.addEventListener("toggle",e=>{const x=e.target;if(!x.matches||!x.matches("details.b5"))return;if(x.open)delete F[x.dataset.k];else F[x.dataset.k]=1;sv("fold",F)},true);
+box.addEventListener("submit",e=>{e.preventDefault();const i=e.target.elements.t,t=i.value.trim();if(!t)return;AD.push({id:"a"+Date.now(),t});sv("add",AD);delete F.add;render();});
+const fold=h=>{const x=h.closest("section"),k=x.dataset.k,shut=!x.classList.contains("shut");x.classList.toggle("shut",shut);h.setAttribute("aria-expanded",!shut);if(shut)F[k]=1;else delete F[k];sv("fold",F)};
+document.getElementById("q").addEventListener("input",e=>{Q=e.target.value.trim().toLowerCase();mark()});
+const goToday=()=>{const i=todayIdx();if(i<0)return;if(V!=="day"){V="day";sv("view",V)}delete F["d"+i];sv("fold",F);render();const x=box.querySelector(`section[data-k="d${i}"]`);if(x)x.scrollIntoView({behavior:"smooth"})};
+document.getElementById("today").addEventListener("click",goToday);
+document.getElementById("copy").addEventListener("click",async()=>{
+  const left=[],sk=L.filter(s=>SK[s.id]);
+  D.forEach(([d],i)=>{const ss=BASE.filter(s=>s.di===i&&!S[s.id]&&!SK[s.id]);if(ss.length)left.push(d+"\n"+ss.map(s=>"- "+s.t).join("\n"))});
+  const ad=L.filter(s=>s.added&&!S[s.id]&&!SK[s.id]);if(ad.length)left.push("Added on board\n"+ad.map(s=>"- "+s.t).join("\n"));
+  const live=L.filter(s=>!SK[s.id]),done=live.filter(s=>S[s.id]).length;
+  const txt="Radiance shot checklist, "+new Date().toLocaleString()+"\n"+done+" of "+live.length+" done\n\nSTILL TO SHOOT\n\n"+(left.join("\n\n")||"Nothing")+(sk.length?"\n\nSKIPPED\n"+sk.map(s=>"- "+s.t).join("\n"):"")+(L.some(s=>s.added&&S[s.id])?"\n\nADDED ON BOARD, SHOT\n"+L.filter(s=>s.added&&S[s.id]).map(s=>"- "+s.t).join("\n"):"");
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(e2){}a.remove()}
+  const b=document.getElementById("copy");b.textContent=ok?"Copied. Paste it to Claude":"Copy failed";setTimeout(()=>{b.textContent="Copy what is left"},2500)});
+document.getElementById("reset").addEventListener("click",()=>{if(!confirm("Clear every tick and skip? Added shots stay."))return;S={};SK={};try{localStorage.removeItem(K);localStorage.removeItem(K+"skip")}catch(e){}render()});
+// Opens on today: the first open of each new day closes the other dated days.
+const ti=todayIdx(),seen=ld("seen","");let jump=false;
+if(seen!==today()){if(ti>=0){D.forEach((x,i)=>{if(x[2]&&i!==ti)F["d"+i]=1});delete F["d"+ti];sv("fold",F);jump=V==="day"}sv("seen",today())}
+document.getElementById("today").hidden=ti<0;
+const hh=()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");hh();addEventListener("resize",hh);
 render();
+if(jump){const x=box.querySelector(`section[data-k="d${ti}"]`);if(x&&ti>0)setTimeout(()=>x.scrollIntoView(),50)}
 const off=document.getElementById("off");
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{off.textContent="Saved on this phone. Works with no internet."}).catch(()=>{off.textContent="Offline copy NOT saved. Open this once with internet."});
