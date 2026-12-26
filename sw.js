@@ -1,5 +1,5 @@
 // Offline copy of the checklist. Bump V (and VER in index.html) whenever index.html changes.
-const V = "shots-v6";
+const V = "shots-v7";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 
 // cache: "reload" skips the browser's HTTP cache (GitHub Pages sends max-age=600),
@@ -15,7 +15,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => k.startsWith("shots-") && k !== V).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
