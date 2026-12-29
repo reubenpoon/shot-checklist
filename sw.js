@@ -1,5 +1,5 @@
 // Offline copy of the checklist. Bump V (and VER in index.html) whenever index.html changes.
-const V = "shots-v8";
+const V = "shots-v9";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 
 // cache: "reload" skips the browser's HTTP cache (GitHub Pages sends max-age=600),
