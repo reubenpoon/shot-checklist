@@ -17,6 +17,8 @@ The sailing shot checklist as an offline home-screen web app for the iPhone.
 3. Bump `V` in `sw.js` (`shots-v7` to `shots-v8`) and `VER` in `index.html` to match (shown at the bottom of the page), or the phone keeps showing the old saved copy.
 4. Commit and `git push`. On the phone, open the icon once WITH internet, close it, open it again.
 
+Mid-sailing, never delete or reorder a shot in `D`: add new ones as a new day group at the end (the Day view shows the last group first), hide a replaced one by adding its id to `GONE`, and tick footage-confirmed ones once with `SEED`. Empty both sets when `K` changes for a new sailing.
+
 ## Icons
 
 `python3 make_icons.py .` redraws `icon-180.png` and `icon-512.png`.
